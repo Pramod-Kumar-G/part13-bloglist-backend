@@ -20,6 +20,20 @@ router.post("/", async (req, res) => {
   }
 });
 
+router.put("/:id", async (req, res) => {
+  try {
+    const blog = await Blog.findByPk(req.params.id);
+    if (blog) {
+      blog.likes += 1;
+      blog.save();
+      return res.json({ likes: blog.likes });
+    }
+    return res.status(404).json("No Blog found");
+  } catch (error) {
+    res.status(400).json(error);
+  }
+});
+
 router.delete("/:id", async (req, res) => {
   try {
     const blog = await Blog.destroy({ where: { id: req.params.id } });
