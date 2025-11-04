@@ -8,6 +8,12 @@ app.use(express.json());
 
 app.use("/api/blogs", blogRouter);
 
+const errorHandler = (error, req, res, next) => {
+  res.status(400).json(error);
+};
+
+app.use(errorHandler);
+
 const start = async () => {
   await connectToDB();
   app.listen(PORT, () => {
