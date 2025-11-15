@@ -1,14 +1,21 @@
 const router = require("express").Router();
 
-const { Blog } = require("../models");
+const { Blog, User } = require("../models");
+const tokenExtracter = require("../utils/tokenExtractor");
 
 router.get("/", async (req, res) => {
-  const blogs = await Blog.findAll();
+  const blogs = await Blog.findAll({
+    attributes: { exclude: ["userId"] },
+    include: {
+      model: User,
+      attributes: ["name"],
+    },
+  });
   res.json(blogs);
 });
 
-router.post("/", async (req, res) => {
-  const blog = await Blog.create(req.body);
+router.post("/", tokenExtracter, async (req, res) => {
+  const blog = await Blog.create({ ...req.body, userId: req.user.id });
   res.json(blog);
 });
 
@@ -22,9 +29,15 @@ router.put("/:id", async (req, res) => {
   return res.status(404).json("No Blog found");
 });
 
-router.delete("/:id", async (req, res) => {
-  const blog = await Blog.destroy({ where: { id: req.params.id } });
-  if (blog == 0) {
+router.delete("/:id", tokenExtracter, async (req, res) => {
+  const blog = await Blog.findOne({
+    where: { id: req.params.id },
+  });
+  if (blog.userId !== req.user.id) {
+    return res.status(401).json({ error: "Unauthorized to delete the blog" });
+  }
+  const isDestroyed = await blog.destroy();
+  if (isDestroyed == 0) {
     return res.status(404).json("No Blog found");
   }
   res.json("Blog deleted");
