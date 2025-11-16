@@ -15,7 +15,7 @@ const tokenExtractor = async (req, res, next) => {
   next();
 };
 
-const errorHandler = (error, req, res, next) => {
+const errorHandler = (error, _req, res, _next) => {
   if (error.name === "SequelizeValidationError") {
     res.status(400).json({ error: error.errors.map((error) => error.message) });
   }
