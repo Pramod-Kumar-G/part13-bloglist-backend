@@ -5,12 +5,15 @@ const { Blog, User } = require("../models");
 const { Op } = require("sequelize");
 
 router.get("/", async (req, res) => {
-  let where = {};
-  if (req.query.search) {
-    where.title = {
-      [Op.substring]: req.query.search,
-    };
-  }
+  const { search } = req.query;
+  const where = search
+    ? {
+        [Op.or]: [
+          { title: { [Op.iLike]: `%${search}%` } },
+          { author: { [Op.iLike]: `%${search}%` } },
+        ],
+      }
+    : {};
   const blogs = await Blog.findAll({
     attributes: { exclude: ["userId"] },
     include: {
