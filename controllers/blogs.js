@@ -1,7 +1,7 @@
 const router = require("express").Router();
+const { tokenExtractor } = require("../utils/middleware");
 
 const { Blog, User } = require("../models");
-const tokenExtracter = require("../utils/tokenExtractor");
 
 router.get("/", async (req, res) => {
   const blogs = await Blog.findAll({
@@ -14,7 +14,7 @@ router.get("/", async (req, res) => {
   res.json(blogs);
 });
 
-router.post("/", tokenExtracter, async (req, res) => {
+router.post("/", tokenExtractor, async (req, res) => {
   const blog = await Blog.create({ ...req.body, userId: req.user.id });
   res.json(blog);
 });
@@ -29,7 +29,7 @@ router.put("/:id", async (req, res) => {
   return res.status(404).json("No Blog found");
 });
 
-router.delete("/:id", tokenExtracter, async (req, res) => {
+router.delete("/:id", tokenExtractor, async (req, res) => {
   const blog = await Blog.findOne({
     where: { id: req.params.id },
   });

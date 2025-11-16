@@ -2,7 +2,7 @@ const { User } = require("../models");
 const jwt = require("jsonwebtoken");
 const { SECRET } = require("./config");
 
-const tokenExtracter = async (req, res, next) => {
+const tokenExtractor = async (req, res, next) => {
   const authorization = req.get("Authorization");
   if (!authorization || !authorization.toLowerCase().startsWith("bearer")) {
     return res.status(401).json({ error: "No token provided" });
@@ -15,4 +15,14 @@ const tokenExtracter = async (req, res, next) => {
   next();
 };
 
-module.exports = tokenExtracter;
+const errorHandler = (error, req, res, next) => {
+  if (error.name === "SequelizeValidationError") {
+    res.status(400).json({ error: error.errors.map((error) => error.message) });
+  }
+  res.status(400).json(error);
+};
+
+module.exports = {
+  tokenExtractor,
+  errorHandler,
+};

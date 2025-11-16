@@ -1,6 +1,6 @@
 const { User, Blog } = require("../models");
 const bcrypt = require("bcrypt");
-const tokenExtracter = require("../utils/tokenExtractor");
+const { tokenExtractor } = require("../utils/middleware");
 
 const router = require("express").Router();
 
@@ -37,7 +37,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-router.put("/:username", tokenExtracter, async (req, res) => {
+router.put("/:username", tokenExtractor, async (req, res) => {
   const user = req.user;
   user.username = req.params.username;
   user.save();
