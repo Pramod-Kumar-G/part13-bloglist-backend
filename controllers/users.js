@@ -15,10 +15,7 @@ router.post("/", async (req, res) => {
   res.json(result);
 });
 
-router.get("/", async (req, res) => {
-  console.log(
-    "------------------------------------------------------------------------------------------------------------------",
-  );
+router.get("/", async (_req, res) => {
   const users = await User.findAll({
     include: {
       model: Blog,
