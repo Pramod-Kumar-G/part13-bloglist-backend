@@ -33,13 +33,13 @@ router.delete("/:id", tokenExtractor, async (req, res) => {
   const blog = await Blog.findOne({
     where: { id: req.params.id },
   });
+  if (!blog) {
+    return res.status(404).json("No Blog found");
+  }
   if (blog.userId !== req.user.id) {
     return res.status(401).json({ error: "Unauthorized to delete the blog" });
   }
-  const isDestroyed = await blog.destroy();
-  if (isDestroyed == 0) {
-    return res.status(404).json("No Blog found");
-  }
+  await blog.destroy();
   res.json("Blog deleted");
 });
 
