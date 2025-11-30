@@ -21,6 +21,7 @@ router.get("/", async (_req, res) => {
       model: Blog,
       attributes: { exclude: ["userId"] },
     },
+    attributes: { exclude: ["password"] },
   });
   res.json(users);
 });

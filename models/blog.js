@@ -25,11 +25,23 @@ Blog.init(
       type: DataTypes.INTEGER,
       defaultValue: 0,
     },
+    year: {
+      type: DataTypes.INTEGER,
+      validate: {
+        min: 1991,
+        max: 2025,
+        max(value) {
+          const currentYear = new Date().getFullYear();
+          if (value > currentYear) {
+            throw new Error(`year must not be greater than ${currentYear}`);
+          }
+        },
+      },
+    },
   },
   {
     sequelize,
     underscored: true,
-    timestamps: false,
     modelName: "blog",
   },
 );
