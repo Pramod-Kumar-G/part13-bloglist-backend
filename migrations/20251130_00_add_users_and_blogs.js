@@ -1,4 +1,3 @@
-const { types } = require("pg");
 const { DataTypes } = require("sequelize");
 
 module.exports = {
