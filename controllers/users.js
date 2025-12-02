@@ -27,6 +27,11 @@ router.get("/", async (_req, res) => {
 });
 
 router.get("/:id", async (req, res) => {
+  let where = {};
+  if (req.query.read) {
+    where.read = req.query.read === "true";
+    console.log(where);
+  }
   const user = await User.findByPk(req.params.id, {
     attributes: { exclude: ["password"] },
     include: [
@@ -40,6 +45,7 @@ router.get("/:id", async (req, res) => {
         attributes: { exclude: ["userId"] },
         through: {
           attributes: ["read", "id"],
+          where,
         },
       },
     ],
