@@ -19,4 +19,16 @@ router.post("/", tokenExtractor, async (req, res) => {
   res.send(`Successfully added ${blog.title} to reading list`);
 });
 
+router.put("/:id", tokenExtractor, async (req, res) => {
+  const { id } = req.params;
+  const { read } = req.body;
+  const readingList = await ReadingList.findByPk(id);
+  if (!readingList) return res.status(404).send("Didn't find the reading list");
+  if (readingList.userId !== req.user.id)
+    return res.status(401).send("unauthorised");
+  readingList.read = read;
+  await readingList.save();
+  res.send(`Status of the blog is updated to ${read ? "read" : "unread"}`);
+});
+
 module.exports = router;
