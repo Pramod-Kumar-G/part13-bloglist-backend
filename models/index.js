@@ -1,5 +1,6 @@
+const ActiveSession = require("./activeSession");
 const Blog = require("./blog");
-const { ReadingList } = require("./readingList");
+const ReadingList = require("./readingList");
 const User = require("./user");
 
 Blog.belongsTo(User);
@@ -12,4 +13,5 @@ module.exports = {
   Blog,
   User,
   ReadingList,
+  ActiveSession,
 };

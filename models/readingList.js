@@ -31,4 +31,4 @@ ReadingList.init(
   },
 );
 
-module.exports = { ReadingList };
+module.exports = ReadingList;

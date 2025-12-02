@@ -1,7 +1,7 @@
 const router = require("express").Router();
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
-const { User } = require("../models");
+const { User, ActiveSession } = require("../models");
 const { SECRET } = require("../utils/config");
 
 router.post("/", async (req, res) => {
@@ -25,6 +25,8 @@ router.post("/", async (req, res) => {
     username: user.username,
   };
   const token = jwt.sign(userForToken, SECRET);
+
+  await ActiveSession.create({ session: token });
 
   res.send({
     token,
