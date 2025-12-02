@@ -4,6 +4,7 @@ const blogRouter = require("./controllers/blogs");
 const userRouter = require("./controllers/users");
 const loginRouter = require("./controllers/login");
 const authorRouter = require("./controllers/authors");
+const readingListRouter = require("./controllers/readingList");
 const { PORT } = require("./utils/config");
 const { errorHandler } = require("./utils/middleware");
 
@@ -14,6 +15,7 @@ app.use("/api/blogs", blogRouter);
 app.use("/api/users", userRouter);
 app.use("/api/login", loginRouter);
 app.use("/api/authors", authorRouter);
+app.use("/api/readinglists", readingListRouter);
 
 app.use(errorHandler);
 
