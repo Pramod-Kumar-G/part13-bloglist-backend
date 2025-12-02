@@ -1,4 +1,4 @@
-const { User, Blog } = require("../models");
+const { User, Blog, ReadingList } = require("../models");
 const bcrypt = require("bcrypt");
 const { tokenExtractor } = require("../utils/middleware");
 
@@ -39,7 +39,7 @@ router.get("/:id", async (req, res) => {
         as: "readings",
         attributes: { exclude: ["userId"] },
         through: {
-          attributes: [],
+          attributes: ["read", "id"],
         },
       },
     ],
